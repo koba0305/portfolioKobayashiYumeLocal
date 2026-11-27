@@ -1,0 +1,1549 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Kobayashi Yume Portfolio Presentation</title>
+  <style>
+    @font-face {
+      font-family: "Bebas Neue";
+      src: url("./INDEXportfolioKobayashiYumeLocal/fonts/BebasNeue.woff2") format("woff2");
+      font-display: swap;
+    }
+
+    :root {
+      --paper: #f6f3ed;
+      --ink: #0a0a0a;
+      --soft: rgba(10, 10, 10, 0.12);
+      --soft-strong: rgba(10, 10, 10, 0.32);
+      --veil: rgba(246, 243, 237, 0.86);
+      --red: #d83232;
+      --blue: #006edc;
+      --yellow: #d8a800;
+      --position-lift: 5%;
+      --action-row-bottom: 14%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html,
+    body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      -webkit-text-size-adjust: 100%;
+      text-size-adjust: 100%;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--soft) 0.08vw, transparent 0.08vw),
+        linear-gradient(90deg, var(--soft) 0.08vw, transparent 0.08vw);
+      background-size: 7% 12%;
+      opacity: 0.44;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .progress {
+      position: fixed;
+      top: 3%;
+      left: 50%;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1.1%;
+      width: 46%;
+      height: 5%;
+      transform: translateX(-50%);
+      border: 0.08vw solid var(--soft);
+      border-radius: 100vw;
+      background: var(--veil);
+      backdrop-filter: blur(1vw);
+    }
+
+    .dot {
+      width: 2.2%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0.08vw solid var(--soft-strong);
+      border-radius: 50%;
+      background: transparent;
+      cursor: pointer;
+      transition: width 260ms ease, border-color 260ms ease, background 260ms ease, transform 260ms ease;
+    }
+
+    .dot:hover {
+      transform: scale(1.35);
+      border-color: var(--ink);
+    }
+
+    .dot:nth-child(3),
+    .dot:nth-child(4),
+    .dot:nth-child(5) {
+      border-width: 0.16vw;
+    }
+
+    .dot.is-active {
+      width: 8%;
+      aspect-ratio: 4 / 1;
+      border-radius: 100vw;
+      background: var(--ink);
+      border-color: var(--ink);
+    }
+
+    .deck {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      width: 700%;
+      height: 100%;
+      transform: translateX(0);
+      transition: transform 720ms cubic-bezier(.76,0,.24,1);
+      will-change: transform;
+    }
+
+    .panel {
+      position: relative;
+      flex: 0 0 14.285714%;
+      width: 14.285714%;
+      height: 100%;
+      overflow: hidden;
+      border-right: 0.08vw solid var(--soft);
+      background: var(--paper);
+    }
+
+    .panel-scroll {
+      position: absolute;
+      inset: 0;
+      overflow-x: hidden;
+      overflow-y: auto;
+      scrollbar-width: none;
+      scroll-behavior: smooth;
+      overscroll-behavior: contain;
+    }
+
+    .panel-scroll::-webkit-scrollbar {
+      display: none;
+    }
+
+    .panel-scroll::after {
+      content: "";
+      display: block;
+      height: 1920%;
+    }
+
+    .panel[data-panel="1"] .panel-scroll::after {
+      height: 0;
+    }
+
+    .panel-inner {
+      position: sticky;
+      top: 0;
+      height: 100%;
+      min-height: 100%;
+      padding: 12.5% 7% 9%;
+    }
+
+    .panel:first-child .panel-inner {
+      padding-top: 17.5%;
+    }
+
+    .panel:not([data-panel="0"]) .panel-inner {
+      padding-top: 15.5%;
+    }
+
+    .kicker {
+      margin: 0 0 2%;
+      font-size: 1.1vw;
+      font-weight: 900;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    .kicker::before {
+      content: "";
+      display: inline-block;
+      width: 4%;
+      height: 0.16vw;
+      margin-right: 1.5%;
+      vertical-align: middle;
+      background: var(--soft-strong);
+    }
+
+    h1,
+    h2 {
+      margin: 0;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-weight: 400;
+      line-height: 0.8;
+      letter-spacing: 0;
+    }
+
+    h1 {
+      width: 70%;
+      font-size: 12vw;
+      padding-block: 2%;
+    }
+
+    h2 {
+      width: 64%;
+      font-size: 10.8vw;
+      padding-block: 2%;
+    }
+
+    .lead {
+      width: 43%;
+      margin: -1% 0 0;
+      font-size: 1.7vw;
+      line-height: 1.75;
+      font-weight: 600;
+      padding-block: 0.8%;
+    }
+
+    .panel[data-panel="5"] .lead {
+      width: 34%;
+    }
+
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1%;
+      width: 56%;
+      margin-top: 0;
+    }
+
+    .button {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 18%;
+      height: 5.6vh;
+      padding: 0 2%;
+      border: 0.12vh solid var(--ink);
+      border-radius: 999vh;
+      background: transparent;
+      color: var(--ink);
+      font-size: 1.8vh;
+      font-weight: 900;
+      transition: transform 220ms ease, background 220ms ease, color 220ms ease;
+    }
+
+    .button:hover {
+      transform: translateY(-8%);
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .button.fill {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .button.fill:hover {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .rule {
+      position: absolute;
+      left: 7%;
+      bottom: 8%;
+      width: 52%;
+      height: 0.1vw;
+      background: var(--ink);
+      transform-origin: left center;
+      scale: var(--scroll-scale, 0.14) 1;
+      transition: scale 120ms linear;
+      pointer-events: none;
+    }
+
+    .scene-nav {
+      position: absolute;
+      left: 7%;
+      bottom: 5.7%;
+      width: 52%;
+      height: 5%;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .rule.right,
+    .scene-nav.right {
+      left: auto;
+      right: 7%;
+    }
+
+    .scene-jump {
+      position: absolute;
+      left: var(--p, 0%);
+      top: 50%;
+      width: auto;
+      height: 1.35vh;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0.08vw solid var(--ink);
+      border-radius: 50%;
+      background: var(--paper);
+      transform: translate(-50%, -50%);
+      cursor: default;
+      pointer-events: none;
+    }
+
+    .scene-jump:hover,
+    .scene-jump.is-active {
+      background: var(--ink);
+    }
+
+    .scroll-anim {
+      position: absolute;
+      left: var(--x, 50%);
+      top: calc(var(--y, 50%) - var(--position-lift));
+      z-index: var(--z, 1);
+      width: var(--size, 9%);
+      aspect-ratio: var(--aspect, 1 / 1);
+      opacity: var(--anim-opacity, 0);
+      transform:
+        translate(var(--anchor-x, 0), var(--anchor-y, 0))
+        translateY(var(--anim-y, 34%));
+      background: var(--fill, var(--color, var(--ink)));
+      border: 0.08vw solid var(--ink);
+      will-change: transform, opacity;
+      pointer-events: none;
+    }
+
+    .text-anim {
+      position: relative;
+      left: auto;
+      top: auto;
+      width: auto;
+      aspect-ratio: auto;
+      background: transparent;
+      border: 0;
+      pointer-events: auto;
+    }
+
+    h1.text-anim {
+      width: 70%;
+    }
+
+    h2.text-anim {
+      width: 64%;
+    }
+
+    .lead.text-anim {
+      width: 43%;
+    }
+
+    .index-content.text-anim {
+      top: -10%;
+      width: auto;
+    }
+
+    .thanks-copy {
+      width: 40%;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 10.1vw;
+      line-height: 0.86;
+      letter-spacing: 0;
+      background: transparent;
+      border: 0;
+    }
+
+    .panel[data-panel="5"] .lead.text-anim {
+      width: 34%;
+    }
+
+    .scroll-anim.black {
+      --color: var(--ink);
+      --size: 5%;
+      --aspect: 0.42 / 1;
+    }
+
+    .scroll-anim.slash {
+      --fill: repeating-linear-gradient(135deg, var(--ink) 0 7%, var(--paper) 7% 14%);
+      --size: 6%;
+      --aspect: 0.42 / 1;
+    }
+
+    .scroll-anim.white {
+      --color: var(--paper);
+      --size: 7%;
+      --aspect: 0.42 / 1;
+    }
+
+    .scroll-anim.mini {
+      --size: 1.5%;
+      --aspect: 0.2 / 1;
+    }
+
+    .scroll-anim.midi {
+      --size: 3%;
+      --aspect: 0.24 / 1;
+    }
+
+    .scroll-anim.large {
+      --size: 10%;
+      --aspect: 0.42 / 1;
+    }
+
+    .scroll-anim.face-scroll {
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border: 0;
+      background: transparent;
+    }
+
+    .float-wrap {
+      height: auto;
+      aspect-ratio: auto;
+      border: 0;
+      background: transparent;
+    }
+
+    .float-inner {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation: floatY 7s ease-in-out infinite;
+      animation-delay: var(--float-delay, 0s);
+    }
+
+    @keyframes floatY {
+      0%,
+      100% {
+        transform: translateY(-1%) rotate(var(--float-rotate, 0deg));
+      }
+      50% {
+        transform: translateY(1%) rotate(var(--float-rotate, 0deg));
+      }
+    }
+
+    .scroll-anim.svg-scroll {
+      height: auto;
+      aspect-ratio: auto;
+      object-fit: contain;
+      border: 0;
+      background: transparent;
+    }
+
+    .scroll-anim.pen-motion {
+      height: auto;
+      aspect-ratio: auto;
+      border: 0;
+      background: transparent;
+      overflow: visible;
+    }
+
+    .pen-motion .pen-orbit {
+      display: block;
+      width: 100%;
+      height: 100%;
+      animation: penOrbit var(--pen-speed, 4.8s) linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    .pen-motion img {
+      display: block;
+      width: 100%;
+      height: auto;
+      animation: penCounterOrbit var(--pen-speed, 4.8s) linear infinite;
+      transform-origin: 50% 50%;
+    }
+
+    @keyframes penOrbit {
+      0% {
+        transform: rotate(0deg);
+      }
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+
+    @keyframes penCounterOrbit {
+      0% {
+        transform: translateX(var(--pen-radius, 18%)) rotate(0deg);
+      }
+      100% {
+        transform: translateX(var(--pen-radius, 18%)) rotate(-360deg);
+      }
+    }
+
+    .scroll-anim.model-wrap {
+      --size: 60%;
+      aspect-ratio: var(--aspect, 1 / 1);
+      background: transparent;
+      border: 0;
+      pointer-events: none;
+    }
+
+    .scroll-anim.model-wrap.mini_canvas {
+      --size: 36%;
+    }
+
+    .model-frame {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .model-frame canvas {
+      position: relative;
+      z-index: 1;
+      display: block;
+      width: 100%;
+      height: 100%;
+      background: transparent;
+    }
+
+    .model-debug {
+      --size: 31.2%;
+      aspect-ratio: auto;
+      min-height: 32.4%;
+      padding: 1.32%;
+      background: rgba(246, 243, 237, 0.9);
+      border: 0.096vw solid var(--ink);
+      border-radius: 0.5vw;
+      color: var(--ink);
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-size: 0.94vw;
+      line-height: 1.45;
+      pointer-events: none;
+    }
+
+    .model-debug::before {
+      content: "three.js debug";
+      position: absolute;
+      left: -0.096vw;
+      top: -12%;
+      display: block;
+      width: 74%;
+      padding: 2.16% 4.8%;
+      border: 0.096vw solid var(--ink);
+      border-bottom: 0;
+      border-radius: 0.5vw 0.5vw 0 0;
+      background: var(--paper);
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 1.62vw;
+      line-height: 0.9;
+      letter-spacing: 0;
+    }
+
+    .model-debug strong,
+    .model-debug span {
+      display: block;
+    }
+
+    .model-debug strong {
+      margin-bottom: 4%;
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 2.64vw;
+      line-height: 0.88;
+      font-weight: 400;
+    }
+
+    .model-debug.three-title {
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .model-debug.three-title::before {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+
+    .model-debug.three-title strong {
+      margin: 0;
+      font-size: 7.6vw;
+      line-height: 0.8;
+    }
+
+    .action-row.scroll-anim {
+      position: absolute;
+      left: 7%;
+      top: auto;
+      bottom: var(--action-row-bottom);
+      z-index: var(--z, 3);
+      width: 56%;
+      aspect-ratio: auto;
+      background: transparent;
+      border: 0;
+      pointer-events: auto;
+    }
+
+    .directory-list {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.4%;
+      width: 66%;
+      margin-top: 0%;
+    }
+
+    .directory-list.right {
+      position: absolute;
+      right: 7%;
+      top: 4%;
+      grid-template-columns: repeat(2, 1fr);
+      width: 38%;
+      margin-top: 0;
+    }
+
+    .directory-list a {
+      display: grid;
+      min-height: 18vh;
+      padding: 7%;
+      border: 0.08vw solid var(--ink);
+      background: rgba(255, 255, 255, 0.44);
+      transition: background 200ms ease, color 200ms ease, transform 200ms ease;
+    }
+
+    .directory-list a:hover {
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(-5%);
+    }
+
+    .directory-list strong {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 3.1vw;
+      line-height: 0.86;
+      font-weight: 400;
+    }
+
+    .directory-list span {
+      align-self: end;
+      font-size: 0.88vw;
+      font-weight: 850;
+      line-height: 1.45;
+    }
+
+    .transition-cover {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: grid;
+      place-items: center;
+      background: var(--ink);
+      color: var(--paper);
+      transform: translateY(100%);
+      transition: transform 500ms cubic-bezier(.76,0,.24,1);
+      pointer-events: none;
+    }
+
+    .transition-cover.is-active {
+      transform: translateY(0);
+    }
+
+    .transition-cover span {
+      font-family: "Bebas Neue", Impact, sans-serif;
+      font-size: 14vw;
+      line-height: 0.78;
+    }
+
+    @media (max-aspect-ratio: 5 / 4) {
+      .progress {
+        width: 70%;
+        height: 5.5%;
+      }
+
+      .panel-inner {
+        padding-top: 18%;
+      }
+
+      .panel:first-child .panel-inner {
+        padding-top: 25%;
+      }
+
+      h1 {
+        width: 88%;
+        font-size: 18vw;
+      }
+
+      h2 {
+        width: 82%;
+        font-size: 15vw;
+      }
+
+      .lead {
+        width: 70%;
+        font-size: 2.5vw;
+      }
+
+      .button {
+        min-width: 28%;
+        font-size: 2.5vh;
+      }
+    }
+
+  </style>
+</head>
+<body>
+  <nav class="progress" aria-label="Presentation sections">
+    <button class="dot is-active" type="button" data-go="0" aria-label="Go to section 1"></button>
+    <button class="dot" type="button" data-go="1" aria-label="Go to section 2"></button>
+    <button class="dot" type="button" data-go="2" aria-label="Go to section 3"></button>
+    <button class="dot" type="button" data-go="3" aria-label="Go to section 4"></button>
+    <button class="dot" type="button" data-go="4" aria-label="Go to section 5"></button>
+    <button class="dot" type="button" data-go="5" aria-label="Go to section 6"></button>
+    <button class="dot" type="button" data-go="6" aria-label="Go to section 7"></button>
+  </nav>
+
+  <main class="deck" aria-live="polite">
+    <section class="panel" data-panel="0">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <p class="kicker scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="12" data-to="-20">Portfolio presentation</p>
+          <h1 class="scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">KOBAYASHI<br>YUME</h1>
+          <div class="scroll-anim white" id="fast_first" style="--z: 1; --x: 58%; --y: 15%;"></div>
+          <div class="scroll-anim black" id="slow_first" style="--z: 3; --x: 56%; --y: 77%;"></div>
+          <div class="scroll-anim slash" id="mid_first" style="--z: 1; --x: 79%; --y: 20%;"></div>
+          <div class="scroll-anim white" id="fast_first" style="--z: 1; --x: 89%; --y: 40%;"></div>
+          <div class="scroll-anim white mini" id="slow_first" style="--z: 3; --x: 52%; --y: 69%;"></div>
+          <img class="scroll-anim face-scroll" src="./images/face@2x.png" alt="" style="--z: 2; --x: 58%; --y: 24%; --size: 25.2%;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="66" data-to="-42">
+          
+          <div class="scroll-anim slash" id="slow_second" style="--z: 3; --x: 6%; --y: 14%;"></div>
+          <div class="scroll-anim white large" id="mid_second" style="--z: 3; --x: 16%; --y: 12%;"></div>
+          <div class="scroll-anim black mini" id="fast_second" style="--z: 3; --x: 12%; --y: 60%;"></div>
+          <div class="scroll-anim model-wrap" id="fast_second" style="--z: 2; --x: 12%; --y: 7%; --size: min(60%, 100vh);" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="apose"></canvas>
+            </div>
+          </div>
+          <img class="scroll-anim svg-scroll" src="./images/Head_3.svg" id="fast_second" style="--z: 3; --x: 40%; --y: 20%;--size: 42%;" alt="">
+          <img class="scroll-anim svg-scroll" src="./images/Heart_3.svg" id="fast_second" style="--z: 3; --x: 40%; --y: 40%;--size: 50%;" alt="">
+          <img class="scroll-anim svg-scroll" src="./images/Foot_3.svg" id="fast_second" style="--z: 3; --x: 40%; --y: 70%;--size: 44%;" alt="">
+          
+          <div class="scroll-anim black mini" id="slow_third" style="--z: 1; --x: 58%; --y: 73%;"></div>
+          <div class="scroll-anim slash large" id="mid_third" style="--z: 1; --x: 73%; --y: 54%;"></div>
+          <div class="scroll-anim white midi" id="fast_third" style="--z: 1; --x: 88%; --y: 66%;"></div>
+          <div class="scroll-anim black" id="slow_third" style="--z: 1; --x: 93%; --y: 40%;"></div>
+          <div class="rule"></div>
+          <div class="scroll-anim svg-scroll float-wrap" id="fast_third" style="--z: 3; --x: 13%; --y: 23%; --size: 35%; --float-rotate: 15deg;">
+            <img class="float-inner" src="./images/3DS.svg" alt="">
+          </div>
+          <div class="scroll-anim pen-motion" id="fast_third" style="--z: 4; --x: 31%; --y: 31%; --size: 18%; --pen-radius: 10%; --pen-speed: 4.8s;">
+            <span class="pen-orbit">
+              <img src="./images/pen.svg" alt="">
+            </span>
+          </div>
+          <img class="scroll-anim svg-scroll" src="./images/origin.svg" id="fast_third" style="--z: 3; --x: 48%; --y: 28%;--size: 40%;" alt="">
+          
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 34%;" data-scene="1" aria-label="Scene 2"></button>
+            <button class="scene-jump" type="button" style="--p: 67%;" data-scene="2" aria-label="Scene 3"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="1">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <div class="scroll-anim black" id="slow_first" style="--z: 1; --x: 11%; --y: 39%;"></div>
+          <div class="scroll-anim white large" id="mid_first" style="--z: 1; --x: 4%; --y: 56%;"></div>
+          <img class="scroll-anim svg-scroll" src="./images/indexthree2.png" id="fast_first" style="--z: 3; --x: 50%; --y: 53%; --size: min(76%, 120vh); --anchor-x: -49%; --anchor-y: -45%;" alt="">
+          <div class="scroll-anim slash midi" id="fast_first" style="--z: 1; --x: 89%; --y: 44%;"></div>
+          <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 85%; --y: 70%;"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="2">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <p class="kicker scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="12" data-to="-20">Interactive HTML</p>
+          <h2 class="scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">Web<br>Portfolio</h2>
+          <p class="lead scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">記憶に残るポートフォリオ</p>
+          <div class="action-row scroll-anim" id="fast_second" style="--z: 3;">
+            <a class="button fill" data-transition href="./INDEXportfolioKobayashiYumeLocal/index.html?view=desktop">web pages</a>
+            <a class="button" href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=1" target="portfolioPdf" rel="noopener noreferrer">pdf pages</a>
+          </div>
+          <div class="scroll-anim slash " id="mid_first" style="--z: 1; --x: 89%; --y: 71%;"></div>
+          <div class="scroll-anim white" id="fast_first" style="--z: 1; --x: 45%; --y: 17%;"></div>
+          <div class="scroll-anim black" id="slow_first" style="--z: 1; --x: 93%; --y: 30%;"></div>
+                    <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 50%; --y: 35%;"></div>
+          <div class="scroll-anim model-wrap" id="fast_first" style="--z: 2; --x: 37%; --y: 3%; --size: 60%;" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="pc"></canvas>
+            </div>
+          </div>
+          
+          <div class="scroll-anim black mini" id="slow_second" style="--z: 1; --x: 5%; --y: 28%;"></div>
+          <div class="scroll-anim slash" id="mid_second" style="--z: 1; --x: 60%; --y: 62%;"></div>
+          <div class="scroll-anim white midi" id="fast_second" style="--z: 1; --x: 40%; --y: 38%;"></div>
+          <div class="scroll-anim black" id="slow_second" style="--z: 1; --x: 90%; --y: 68%;"></div>
+          <div class="scroll-anim model-wrap mini_canvas" id="mid_second" style="--z: 2; --x: 8%; --y: 12%; --size: 36%;" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="pc"></canvas>
+            </div>
+          </div>
+          <div class="scroll-anim model-debug" id="slow_second" style="--z: 1; --x: 36%; --y: 23%;" data-debug-model="pc">
+            <strong>pc.glb</strong>
+            <span>status: waiting</span>
+          </div>
+          <div class="scroll-anim model-debug three-title" id="slow_second" style="--z: 1; --x: 59%; --y: 47%;">
+            <strong>three.js</strong>
+          </div>
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 100%;" data-scene="1" aria-label="Scene 2"></button>
+          </div>
+          <div class="rule"></div>
+        </div>
+      </div>
+    </section>
+
+        <section class="panel" data-panel="3">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <p class="kicker scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="12" data-to="-20">Rig models</p>
+          <h2 class="scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">2D / 3D<br>Rig</h2>
+          <p class="lead scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">2D3D併用リグモデル、映像、グリッチ表現</p>
+          <div class="action-row scroll-anim" id="fast_second" style="--z: 3;">
+            <a class="button fill" data-transition href="./INDEXportfolioKobayashiYumeLocal/index.html?view=desktop&modal=modal4">web pages</a>
+            <a class="button" href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=10" target="portfolioPdf" rel="noopener noreferrer">pdf pages</a>
+          </div>
+          <div class="scroll-anim white" id="slow_first" style="--z: 1; --x: 40%; --y: 19%;"></div>
+          <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 76.5%; --y: 12%;"></div>
+          <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 50%; --y: 75%;"></div>
+          <div class="scroll-anim white mini" id="slow_first" style="--z: 1; --x: 56%; --y: 85%;"></div>
+          <div class="scroll-anim white mini" id="fast_first" style="--z: 1; --x: 84%; --y: 47%;"></div>
+          <div class="scroll-anim white large" id="fast_first" style="--z: 1; --x: 83%; --y: 62%;"></div>
+          <div class="scroll-anim slash large" id="slow_first" style="--z: 1; --x: 46%; --y: 33%;"></div>
+          <div class="scroll-anim svg-scroll float-wrap" id="fast_first" style="--z: 3; --x: 50%; --y: 14%; --size: 57vh;">
+            <img class="float-inner" src="./images/yamu.png" alt="">
+          </div>
+          
+          <img class="scroll-anim svg-scroll" src="./images/rig.png" id="fast_second" style="--z: 3; --x: 10%; --y: 25%;--size: 47%;" alt="">
+          <div class="scroll-anim model-wrap" id="fast_second" style="--z: 2; --x: 45%; --y: 0%; --size: 60%;" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="face"></canvas>
+            </div>
+          </div>
+          <div class="scroll-anim white" id="slow_second" style="--z: 1; --x: 58%; --y: 68%;"></div>
+          <div class="scroll-anim black mini" id="mid_second" style="--z: 1; --x: 57%; --y: 23%;"></div>
+          <div class="scroll-anim white large" id="fast_second" style="--z: 1; --x: 86%; --y: 5%;"></div>
+          <div class="scroll-anim slash" id="mid_second" style="--z: 1; --x: 93%; --y: 54%;"></div>
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 100%;" data-scene="1" aria-label="Scene 2"></button>
+          </div>
+          <div class="rule"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="4">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <p class="kicker scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="12" data-to="-20">Hardware</p>
+          <h2 class="scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">Virtual<br>Drums</h2>
+          <p class="lead scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">非接触で演奏できる電子ドラム</p>
+          <div class="action-row scroll-anim" id="fast_second" style="--z: 3;">
+            <a class="button fill" data-transition href="./INDEXportfolioKobayashiYumeLocal/index.html?view=desktop&modal=modal2">web pages</a>
+            <a class="button" href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=4" target="portfolioPdf" rel="noopener noreferrer">pdf pages</a>
+          </div>
+          <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 60%; --y: 26%;"></div>
+          <div class="scroll-anim white large" id="mid_first" style="--z: 1; --x: 79%; --y: 37%;"></div>
+          <div class="scroll-anim slash midi" id="fast_first" style="--z: 1; --x: 91%; --y: 20%;"></div>
+          <div class="scroll-anim black" id="slow_first" style="--z: 1; --x: 84%; --y: 63%;"></div>
+          <div class="scroll-anim face-scroll float-wrap" id="mid_first" style="--z: 2; --x: 26%; --y: 15%; --size: 72%;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="66" data-to="-42">
+            <img class="float-inner" src="./images/drum.png" alt="">
+          </div>
+          
+          <div class="scroll-anim black mini" id="slow_second" style="--z: 1; --x: 59%; --y: 78%;"></div>
+          <div class="scroll-anim white large" id="mid_second" style="--z: 1; --x: 70%; --y: 47%;"></div>
+          <div class="scroll-anim slash midi" id="fast_second" style="--z: 1; --x: 86%; --y: 71%;"></div>
+          <div class="scroll-anim black" id="slow_second" style="--z: 1; --x: 93%; --y: 36%;"></div>
+          <div class="scroll-anim model-wrap" id="slow_second" style="--z: 2; --x: 38%; --y: 0%; --size: 60%;" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="gloves"></canvas>
+            </div>
+          </div>
+          <img class="scroll-anim svg-scroll" src="./images/glove.svg" id="fast_second" style="--z: 3; --x: 14%; --y: 27%;--size: 47%;" alt="">
+          
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 100%;" data-scene="1" aria-label="Scene 2"></button>
+          </div>
+          <div class="rule"></div>
+        </div>
+      </div>
+    </section>
+
+
+
+    <section class="panel" data-panel="5">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <p class="kicker scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="12" data-to="-20">Others</p>
+          <h2 class="scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">Other<br>Works</h2>
+          <p class="lead scroll-anim text-anim" style="--z: 3;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="24" data-to="-30">色々な制作物</p>
+          <div class="scroll-anim black mini" id="slow_first" style="--z: 1; --x: 49%; --y: 48%;"></div>
+          <div class="scroll-anim slash" id="mid_first" style="--z: 1; --x: 40%; --y: 60%;"></div>
+          <div class="scroll-anim white midi" id="fast_first" style="--z: 1; --x: 91%; --y: 24%;"></div>
+          <div class="scroll-anim black" id="slow_first" style="--z: 1; --x: 85%; --y: 66%;"></div>
+          <div class="scroll-anim model-wrap" id="fast_first" style="--z: 2; --x: 37%; --y: 0%; --size: 60%;" aria-hidden="true">
+            <div class="model-frame">
+              <canvas data-model-viewer="drawing"></canvas>
+            </div>
+          </div>
+          <!-- <div class="scroll-anim black" id="slow_second" style="--z: 2; --x: 85%; --y: 12%;"></div>
+          <div class="scroll-anim white mini" id="mid_second" style="--z: 1; --x: 70%; --y: 50%;"></div>
+          <div class="scroll-anim white" id="slow_second" style="--z: 1; --x: 2%; --y: 60%;"></div> 
+          <div class="scroll-anim white large" id="fast_second" style="--z: 1; --x: 87%; --y: 10%;"></div>
+          <div class="scroll-anim black mini" id="mid_second" style="--z: 2; --x: 6%; --y: 75%;"></div>-->
+          <img class="scroll-anim svg-scroll" src="./images/others.png" id="fast_second" style="--z: 1; --x: 5%; --y: 12%; --size: 74%;" alt="">
+          <img class="scroll-anim svg-scroll" src="./images/andmore.svg" id="fast_second" style="--z: 1; --x: 78%; --y: 72%; --size: 17%;" alt="">
+          
+          
+          <div class="scroll-anim slash" id="mid_second" style="--z: 1; --x: 92%; --y: 17%;"></div>
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 100%;" data-scene="1" aria-label="Scene 2"></button>
+          </div>
+          <div class="rule"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel" data-panel="6">
+      <div class="panel-scroll">
+        <div class="panel-inner">
+          <img class="scroll-anim face-scroll" id="fast_first" src="./images/lab.jpg" alt="" style="--z: 2; --x: 12%; --y: 21%; --size: 33%;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="66" data-to="-42">
+          <div class="scroll-anim thanks-copy" id="fast_first" style="--z: 3; --x: 52%; --y: 32%;" data-in-start="-0.08" data-in-end="0" data-out-start="0.16" data-out-end="0.25" data-from="66" data-to="-42">Thank you<br>for your attention!</div>
+          <div class="index-content scroll-anim text-anim" id="fast_second" style="--z: 3;">
+            <p class="kicker">Index</p>
+            <h2>Portfolio<br>Index</h2>
+            <p class="lead">Web PortfolioとPDF各ページへの索引</p>
+            <div class="directory-list right">
+              <a data-transition href="./INDEXportfolioKobayashiYumeLocal/index.html?view=desktop"><strong>Web<br>Portfolio</strong><span>interactive HTML</span></a>
+              <a href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf" target="portfolioPdf" rel="noopener noreferrer"><strong>Full<br>PDF</strong><span>all pages</span></a>
+              <a href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=1" target="portfolioPdf" rel="noopener noreferrer"><strong>Top</strong><span>PDF page 1</span></a>
+              <a href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=4" target="portfolioPdf" rel="noopener noreferrer"><strong>Hardware</strong><span>PDF page 4</span></a>
+              <a href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=10" target="portfolioPdf" rel="noopener noreferrer"><strong>Rig</strong><span>PDF page 13</span></a>
+              <a href="./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf#page=7" target="portfolioPdf" rel="noopener noreferrer"><strong>3D</strong><span>PDF page 10</span></a>
+            </div>
+          </div>
+          <div class="rule"></div>
+          <div class="scene-nav" aria-label="Vertical animation scenes">
+            <button class="scene-jump is-active" type="button" style="--p: 0%;" data-scene="0" aria-label="Scene 1"></button>
+            <button class="scene-jump" type="button" style="--p: 100%;" data-scene="1" aria-label="Scene 2"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="transition-cover" aria-hidden="true"><span>OPEN</span></div>
+
+  <script>
+    const deck = document.querySelector(".deck");
+    const panels = [...document.querySelectorAll(".panel")];
+    const scrollers = [...document.querySelectorAll(".panel-scroll")];
+    const dots = [...document.querySelectorAll(".dot")];
+    const cover = document.querySelector(".transition-cover");
+    let current = 0;
+    let xIntent = 0;
+    let lock = false;
+    let yLock = false;
+    let yGestureLocked = false;
+    let yIntent = 0;
+    let yGestureTimer = 0;
+    let touchStartX = 0;
+    let touchStartY = 0;
+    let pdfWarmStarted = false;
+    const pdfHref = "./INDEXportfolioKobayashiYumeLocal/model/portfolio_KobayashiYume.pdf";
+    const fullScenePoints = [0, 0.34, 0.67];
+    const shortScenePoints = [0, 0.34];
+    let scrollAnimFrame = 0;
+    const scrollAnimPresets = {
+      slow_first: { inStart: -0.08, inEnd: 0, outStart: 0.15, outEnd: 0.24, from: 48, to: -34, delayMs: 100 },
+      slow_second: { inStart: 0.24, inEnd: 0.32, outStart: 0.48, outEnd: 0.56, from: 48, to: -34, delayMs: 100 },
+      slow_third: { inStart: 0.61, inEnd: 0.67, outStart: 1, outEnd: 1, from: 48, to: 0, delayMs: 100 },
+      mid_first: { inStart: -0.08, inEnd: 0, outStart: 0.16, outEnd: 0.25, from: 66, to: -42, delayMs: 50 },
+      mid_second: { inStart: 0.28, inEnd: 0.38, outStart: 0.5, outEnd: 0.6, from: 66, to: -42, delayMs: 50 },
+      mid_third: { inStart: 0.59, inEnd: 0.67, outStart: 1, outEnd: 1, from: 66, to: 0, delayMs: 50 },
+      fast_first: { inStart: -0.08, inEnd: 0, outStart: 0.15, outEnd: 0.24, from: 86, to: -52 },
+      fast_second: { inStart: 0.24, inEnd: 0.32, outStart: 0.48, outEnd: 0.56, from: 86, to: -52 },
+      fast_third: { inStart: 0.61, inEnd: 0.67, outStart: 1, outEnd: 1, from: 86, to: 0 },
+    };
+
+    function currentScrollRatio() {
+      const scroller = scrollers[current];
+      if (!scroller) return 0;
+      const max = Math.max(scroller.scrollHeight - scroller.clientHeight, 1);
+      return Math.min(scroller.scrollTop / max, 1);
+    }
+
+    function writePresentationState() {
+      const params = new URLSearchParams();
+      params.set("panel", String(current));
+      params.set("y", currentScrollRatio().toFixed(3));
+      history.replaceState(null, "", `${location.pathname}${location.search}#${params.toString()}`);
+    }
+
+    function readPresentationState() {
+      const params = new URLSearchParams(location.hash.replace(/^#/, ""));
+      return {
+        panel: clamp(Number(params.get("panel") || 0), 0, panels.length - 1),
+        y: clamp(Number(params.get("y") || 0), 0, 1),
+      };
+    }
+
+    function resetInputState() {
+      window.clearTimeout(yGestureTimer);
+      xIntent = 0;
+      yIntent = 0;
+      lock = false;
+      yLock = false;
+      yGestureLocked = false;
+    }
+
+    function restorePresentationState() {
+      const state = readPresentationState();
+      resetInputState();
+      current = state.panel;
+      deck.style.transform = `translateX(-${current * 14.285714}%)`;
+      dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === current));
+      requestAnimationFrame(() => {
+        const scroller = scrollers[current];
+        const max = Math.max(scroller.scrollHeight - scroller.clientHeight, 1);
+        scroller.scrollTo({ top: max * state.y, left: 0, behavior: "auto" });
+        updateScrollAnimation(current);
+        writePresentationState();
+      });
+    }
+
+    function panelSceneLimit(index) {
+      if (panels[index]?.dataset.panel === "1") return 0;
+      return panels[index]?.dataset.panel === "0" ? 1 : 0.34;
+    }
+
+    function panelScenePoints(index) {
+      if (panels[index]?.dataset.panel === "1") return [0];
+      return panels[index]?.dataset.panel === "0" ? fullScenePoints : shortScenePoints;
+    }
+
+    function physicalToSceneRatio(index, ratio) {
+      return Math.min(ratio * panelSceneLimit(index), panelSceneLimit(index));
+    }
+
+    function sceneToPhysicalRatio(index, point) {
+      if (panelSceneLimit(index) === 0) return 0;
+      return clamp(point / panelSceneLimit(index), 0, 1);
+    }
+
+    function updateScrollAnimation(index) {
+      const scroller = scrollers[index];
+      const panel = panels[index];
+      const max = Math.max(scroller.scrollHeight - scroller.clientHeight, 1);
+      const physicalRatio = Math.min(scroller.scrollTop / max, 1);
+      const ratio = physicalToSceneRatio(index, physicalRatio);
+      panel.style.setProperty("--scroll-scale", String(0.14 + physicalRatio * 0.86));
+      panel.querySelectorAll(".scroll-anim").forEach((item) => {
+        applyScrollAnim(item, ratio);
+      });
+      panel.querySelectorAll(".scene-jump").forEach((item) => {
+        const points = panelScenePoints(index);
+        const point = points[Number(item.dataset.scene || 0)] ?? 0;
+        item.classList.toggle("is-active", Math.abs(point - ratio) < 0.12);
+      });
+    }
+
+    function clamp(value, min, max) {
+      return Math.max(min, Math.min(max, value));
+    }
+
+    function segment(value, start, end) {
+      return clamp((value - start) / Math.max(end - start, 0.001), 0, 1);
+    }
+
+    function applyScrollAnim(item, ratio) {
+      const preset = scrollAnimPresets[item.id] || {};
+      const delayMs = Number(preset.delayMs ?? item.dataset.delayMs ?? 0);
+      if (delayMs > 0) {
+        const now = performance.now();
+        if (!item._ratioHistory) {
+          item._ratioHistory = [{ time: now - delayMs, ratio }];
+        }
+        item._ratioHistory.push({ time: now, ratio });
+        item._ratioHistory = item._ratioHistory.filter((entry) => now - entry.time <= delayMs + 1000);
+        item._delayMs = delayMs;
+        renderScrollAnim(item, delayedScrollRatio(item, now, delayMs), preset);
+        scheduleScrollAnimFrame();
+        return;
+      }
+      renderScrollAnim(item, ratio, preset);
+    }
+
+    function renderScrollAnim(item, ratio, preset = scrollAnimPresets[item.id] || {}) {
+      const inStart = Number(preset.inStart ?? item.dataset.inStart ?? 0.14);
+      const inEnd = Number(preset.inEnd ?? item.dataset.inEnd ?? 0.38);
+      const outStart = Number(preset.outStart ?? item.dataset.outStart ?? 0.62);
+      const outEnd = Number(preset.outEnd ?? item.dataset.outEnd ?? 0.86);
+      const from = Number(preset.from ?? item.dataset.from ?? 48);
+      const to = Number(preset.to ?? item.dataset.to ?? -32);
+      const inProgress = segment(ratio, inStart, inEnd);
+      const outProgress = segment(ratio, outStart, outEnd);
+      const opacity = inProgress * (1 - outProgress);
+      const holdY = from * (1 - inProgress);
+      const outY = to * outProgress;
+      item.style.setProperty("--anim-opacity", opacity.toFixed(3));
+      item.style.setProperty("--anim-y", `${(holdY + outY).toFixed(2)}%`);
+    }
+
+    function scheduleScrollAnimFrame() {
+      if (scrollAnimFrame) return;
+      scrollAnimFrame = requestAnimationFrame(updateDelayedScrollAnims);
+    }
+
+    function updateDelayedScrollAnims(time) {
+      scrollAnimFrame = 0;
+      let needsNextFrame = false;
+      document.querySelectorAll(".scroll-anim").forEach((item) => {
+        if (!item._ratioHistory || item._delayMs <= 0) return;
+        renderScrollAnim(item, delayedScrollRatio(item, time, item._delayMs));
+        const newest = item._ratioHistory[item._ratioHistory.length - 1];
+        if (newest && newest.time > time - item._delayMs) needsNextFrame = true;
+      });
+      if (needsNextFrame) scheduleScrollAnimFrame();
+    }
+
+    function delayedScrollRatio(item, time, delayMs) {
+      const history = item._ratioHistory || [];
+      if (!history.length) return 0;
+      const targetTime = time - delayMs;
+      let previous = history[0];
+      for (let i = 1; i < history.length; i += 1) {
+        const next = history[i];
+        if (next.time > targetTime) {
+          const span = Math.max(next.time - previous.time, 1);
+          const mix = clamp((targetTime - previous.time) / span, 0, 1);
+          return previous.ratio + (next.ratio - previous.ratio) * mix;
+        }
+        previous = next;
+      }
+      return previous.ratio;
+    }
+
+    function goTo(index) {
+      const next = Math.max(0, Math.min(index, panels.length - 1));
+      if (next === current || lock) return;
+      lock = true;
+      current = next;
+      yLock = false;
+      deck.style.transform = `translateX(-${current * 14.285714}%)`;
+      dots.forEach((dot, dotIndex) => dot.classList.toggle("is-active", dotIndex === current));
+      scrollers[current].scrollTo({ top: 0, left: 0, behavior: "auto" });
+      updateScrollAnimation(current);
+      writePresentationState();
+      if (current >= 4) warmPdfCache();
+      window.setTimeout(() => {
+        xIntent = 0;
+        yIntent = 0;
+        yGestureLocked = false;
+        lock = false;
+      }, 760);
+    }
+
+    function snapVertical(direction) {
+      if (yLock) return;
+      const scroller = scrollers[current];
+      const max = Math.max(scroller.scrollHeight - scroller.clientHeight, 1);
+      const ratio = physicalToSceneRatio(current, scroller.scrollTop / max);
+      const points = panelScenePoints(current);
+      let target = points[points.length - 1];
+      if (direction > 0) {
+        target = points.find((point) => point > ratio + 0.04) ?? points[points.length - 1];
+      } else {
+        target = [...points].reverse().find((point) => point < ratio - 0.04) ?? 0;
+      }
+      yLock = true;
+      yGestureLocked = true;
+      yIntent = 0;
+      scroller.scrollTo({ top: max * sceneToPhysicalRatio(current, target), left: 0, behavior: "smooth" });
+      scheduleYGestureUnlock();
+      window.setTimeout(() => {
+        yLock = false;
+        updateScrollAnimation(current);
+        writePresentationState();
+      }, 220);
+    }
+
+    function jumpVertical(point) {
+      const scroller = scrollers[current];
+      const max = Math.max(scroller.scrollHeight - scroller.clientHeight, 1);
+      yLock = true;
+      yGestureLocked = true;
+      yIntent = 0;
+      scroller.scrollTo({ top: max * sceneToPhysicalRatio(current, point), left: 0, behavior: "smooth" });
+      scheduleYGestureUnlock();
+      window.setTimeout(() => {
+        yLock = false;
+        updateScrollAnimation(current);
+        writePresentationState();
+      }, 220);
+    }
+
+    function scheduleYGestureUnlock() {
+      window.clearTimeout(yGestureTimer);
+      yGestureTimer = window.setTimeout(() => {
+        yGestureLocked = false;
+      }, 260);
+    }
+
+    function warmPdfCache() {
+      if (pdfWarmStarted || !("fetch" in window)) return;
+      pdfWarmStarted = true;
+      fetch(pdfHref, { cache: "force-cache" }).catch(() => {});
+    }
+
+    dots.forEach((dot) => {
+      dot.addEventListener("click", () => goTo(Number(dot.dataset.go)));
+    });
+
+    scrollers.forEach((scroller, index) => {
+      scroller.addEventListener("scroll", () => {
+        updateScrollAnimation(index);
+        if (index === current) writePresentationState();
+      }, { passive: true });
+    });
+
+    document.querySelectorAll(".scene-jump").forEach((button) => {
+      button.addEventListener("click", () => {
+        const points = panelScenePoints(current);
+        const point = points[Number(button.dataset.scene || 0)] ?? 0;
+        jumpVertical(point);
+      });
+    });
+
+    window.addEventListener("wheel", (event) => {
+      const mostlyHorizontal = Math.abs(event.deltaX) > Math.abs(event.deltaY) * 1.15 || event.shiftKey;
+      event.preventDefault();
+      if (mostlyHorizontal) {
+        if (lock) return;
+        xIntent -= event.deltaX || event.deltaY;
+        if (Math.abs(xIntent) < window.innerWidth * 0.22) return;
+        goTo(current + Math.sign(xIntent));
+        return;
+      }
+      if (yGestureLocked) {
+        return;
+      }
+      yIntent -= event.deltaY;
+      if (Math.abs(yIntent) < window.innerHeight * 0.08) return;
+      snapVertical(Math.sign(yIntent));
+    }, { passive: false });
+
+    window.addEventListener("touchstart", (event) => {
+      touchStartX = event.touches[0].clientX;
+      touchStartY = event.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener("touchend", (event) => {
+      const touch = event.changedTouches[0];
+      const dx = touch.clientX - touchStartX;
+      const dy = touch.clientY - touchStartY;
+      if (Math.abs(dx) < window.innerWidth * 0.18 || Math.abs(dx) < Math.abs(dy) * 1.35) return;
+      goTo(current + (dx < 0 ? 1 : -1));
+    }, { passive: true });
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "ArrowRight" || event.key === "PageDown") goTo(current + 1);
+      if (event.key === "ArrowLeft" || event.key === "PageUp") goTo(current - 1);
+    });
+
+    document.querySelectorAll("a[data-transition]").forEach((link) => {
+      link.addEventListener("click", (event) => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey) return;
+        event.preventDefault();
+        writePresentationState();
+        const target = new URL(link.href);
+        target.searchParams.set("return", location.href);
+        cover.classList.add("is-active");
+        window.setTimeout(() => {
+          window.location.href = target.href;
+        }, 1150);
+        window.setTimeout(() => {
+          cover.classList.remove("is-active");
+        }, 1800);
+      });
+    });
+
+    window.addEventListener("pageshow", () => {
+      cover.classList.remove("is-active");
+      resetInputState();
+    });
+
+    restorePresentationState();
+    warmPdfCache();
+  </script>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "./INDEXportfolioKobayashiYumeLocal/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module">
+    import * as THREE from "three";
+    import { GLTFLoader } from "./INDEXportfolioKobayashiYumeLocal/jsm/GLTFLoader.js";
+
+    const modelSettings = {
+      room: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/heyaportfoliokeiryou.glb",
+        wireframe: true,
+        edgeWireframe: false,
+      },
+      apose: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/Aposeyume.glb",
+        wireframe: true,
+        edgeWireframe: false,
+      },
+      pc: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/pc.glb",
+        wireframe: true,
+        edgeWireframe: true,
+      },
+      gloves: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/gloves.glb",
+        wireframe: true,
+        edgeWireframe: false,
+      },
+      face: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/yamu3Dkubi.glb",
+        wireframe: true,
+        edgeWireframe: false,
+      },
+      drawing: {
+        model: "./INDEXportfolioKobayashiYumeLocal/model/2D.glb",
+        wireframe: false,
+        edgeWireframe: false,
+      },
+      
+    };
+
+    const modelViewers = new Map();
+    const loader = new GLTFLoader();
+
+    function centerAndScaleModel(model) {
+      model.updateMatrixWorld(true);
+      const box = new THREE.Box3().setFromObject(model);
+      const center = box.getCenter(new THREE.Vector3());
+      const size = box.getSize(new THREE.Vector3());
+      if (!Number.isFinite(size.length()) || size.length() <= 0) return;
+      model.position.sub(center);
+      const target = 2.8;
+      const modelSize = Math.max(size.x, size.y, size.z);
+      model.scale.setScalar(target / (modelSize || 1));
+      model.updateMatrixWorld(true);
+      const centeredBox = new THREE.Box3().setFromObject(model);
+      const centered = centeredBox.getCenter(new THREE.Vector3());
+      model.position.sub(centered);
+      model.updateMatrixWorld(true);
+    }
+
+    function frameCameraToObject(object, camera) {
+      const sphere = new THREE.Sphere();
+      new THREE.Box3().setFromObject(object).getBoundingSphere(sphere);
+      const verticalFov = THREE.MathUtils.degToRad(camera.fov);
+      const horizontalFov = 2 * Math.atan(Math.tan(verticalFov / 2) * camera.aspect);
+      const fitFov = Math.min(verticalFov, horizontalFov);
+      const distance = (sphere.radius / Math.sin(fitFov / 2)) * 1.04;
+      camera.near = Math.max(distance / 100, 0.01);
+      camera.far = distance * 100;
+      camera.position.set(0, 0, distance);
+      camera.lookAt(0, 0, 0);
+      camera.updateProjectionMatrix();
+    }
+
+    function collectModelStats(model) {
+      const stats = {
+        meshCount: 0,
+        vertexCount: 0,
+        triangleCount: 0,
+      };
+      model.traverse((child) => {
+        if (!child.isMesh || !child.geometry) return;
+        const geometry = child.geometry;
+        const position = geometry.attributes?.position;
+        stats.meshCount += 1;
+        stats.vertexCount += position?.count || 0;
+        stats.triangleCount += geometry.index ? geometry.index.count / 3 : (position?.count || 0) / 3;
+      });
+      return stats;
+    }
+
+    function updateModelDebug(key, viewer, stats, status = "ready") {
+      document.querySelectorAll(`[data-debug-model="${key}"]`).forEach((debug) => {
+        const size = viewer.group
+          ? new THREE.Box3().setFromObject(viewer.group).getSize(new THREE.Vector3())
+          : new THREE.Vector3();
+        debug.innerHTML = `
+          <strong>${key}.glb</strong>
+          <span>status: ${status}</span>
+          <span>mesh: ${stats.meshCount}</span>
+          <span>vertices: ${Math.round(stats.vertexCount).toLocaleString()}</span>
+          <span>triangles: ${Math.round(stats.triangleCount).toLocaleString()}</span>
+          <span>bbox: ${size.x.toFixed(2)} / ${size.y.toFixed(2)} / ${size.z.toFixed(2)}</span>
+          <span>camera.z: ${viewer.camera.position.z.toFixed(2)}</span>
+          <span>rotation.y: ${viewer.group ? viewer.group.rotation.y.toFixed(2) : "0.00"}</span>
+          <span>edge: ${modelSettings[key]?.edgeWireframe ? "on" : "off"}</span>
+        `;
+      });
+    }
+
+    function makeWireframe(model, useEdges = false) {
+      model.traverse((child) => {
+        if (!child.isMesh) return;
+        if (useEdges) {
+          const edges = new THREE.EdgesGeometry(child.geometry, 30);
+          const line = new THREE.LineSegments(
+            edges,
+            new THREE.LineBasicMaterial({ color: 0x0a0a0a })
+          );
+          child.add(line);
+          child.material = new THREE.MeshBasicMaterial({
+            color: 0xf6f3ed,
+            transparent: true,
+            opacity: 0,
+            depthWrite: false,
+            side: THREE.DoubleSide,
+          });
+          return;
+        }
+        child.material = new THREE.MeshBasicMaterial({
+          color: 0x0a0a0a,
+          wireframe: true,
+          side: THREE.DoubleSide,
+        });
+      });
+      return model;
+    }
+
+    function prepareTexturedModel(model) {
+      const tint = new THREE.Color("#ffe1c2");
+      model.traverse((child) => {
+        if (!child.isMesh) return;
+        const materials = Array.isArray(child.material) ? child.material : [child.material];
+        materials.forEach((material) => {
+          if (!material) return;
+          material.side = THREE.DoubleSide;
+          if (material.color) {
+            material.color.lerp(tint, 0.22);
+          }
+          if (material.map) {
+            material.map.colorSpace = THREE.SRGBColorSpace;
+            material.map.needsUpdate = true;
+          }
+          material.needsUpdate = true;
+        });
+      });
+      return model;
+    }
+
+    function resizeViewer(viewer) {
+      const bounds = (viewer.canvas.parentElement || viewer.canvas).getBoundingClientRect();
+      const width = Math.max(1, Math.round(bounds.width));
+      const height = Math.max(1, Math.round(bounds.height));
+      viewer.renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      viewer.renderer.setSize(width, height, false);
+      viewer.camera.aspect = width / height;
+      viewer.camera.updateProjectionMatrix();
+      if (viewer.group) frameCameraToObject(viewer.group, viewer.camera);
+    }
+
+    function animateViewer(viewer) {
+      requestAnimationFrame(() => animateViewer(viewer));
+      if (viewer.group) viewer.group.rotation.y += 0.006;
+      if (viewer.debugKey && viewer.stats) updateModelDebug(viewer.debugKey, viewer, viewer.stats);
+      viewer.renderer.render(viewer.scene, viewer.camera);
+    }
+
+    function initModelCanvas(canvas) {
+      const key = canvas.dataset.modelViewer;
+      const settings = modelSettings[key];
+      if (!settings) {
+        console.error("presentation model setting not found", key);
+        return;
+      }
+      if (modelViewers.has(canvas)) return;
+
+      const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+      renderer.setClearColor(0x000000, 0);
+      renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+      const scene = new THREE.Scene();
+      const camera = new THREE.PerspectiveCamera(42, 1, 0.1, 100);
+      const viewer = { canvas, renderer, scene, camera, group: null };
+      modelViewers.set(canvas, viewer);
+      resizeViewer(viewer);
+
+      const observer = new ResizeObserver(() => resizeViewer(viewer));
+      observer.observe(canvas.parentElement || canvas);
+      viewer.observer = observer;
+
+      loader.load(settings.model, (gltf) => {
+        const group = new THREE.Group();
+        const stats = collectModelStats(gltf.scene);
+        const model = settings.wireframe ? makeWireframe(gltf.scene, settings.edgeWireframe) : prepareTexturedModel(gltf.scene);
+        if (!settings.wireframe) {
+          const lightColor = new THREE.Color("#ffffff");
+          const ambient = new THREE.AmbientLight(lightColor, 1.8);
+          const front = new THREE.DirectionalLight(lightColor, 2.2);
+          front.position.set(0, 1.5, 4);
+          scene.add(ambient, front);
+        }
+        centerAndScaleModel(model);
+        group.add(model);
+        group.rotation.y = 0.3+ Math.PI;;
+        scene.add(group);
+        viewer.group = group;
+        viewer.debugKey = key;
+        viewer.stats = stats;
+        frameCameraToObject(group, camera);
+        updateModelDebug(key, viewer, stats);
+      }, undefined, (error) => {
+        document.querySelectorAll(`[data-debug-model="${key}"]`).forEach((debug) => {
+          debug.innerHTML = `<strong>${key}.glb</strong><span>status: error</span>`;
+        });
+        console.error("presentation model load failed", settings.model, error);
+      });
+
+      animateViewer(viewer);
+    }
+
+    document.querySelectorAll("[data-model-viewer]").forEach(initModelCanvas);
+    window.addEventListener("resize", () => {
+      modelViewers.forEach(resizeViewer);
+    });
+  </script>
+</body>
+</html>

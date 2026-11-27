@@ -1,0 +1,592 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>質疑応答メモ</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #111315;
+      --panel: #191d20;
+      --panel-strong: #22282d;
+      --text: #f4f0e8;
+      --muted: #aaa49a;
+      --line: rgba(244, 240, 232, 0.15);
+      --accent: #d9ff65;
+      --accent-2: #70d6ff;
+      --danger: #ff806d;
+      font-family: "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", system-ui, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      margin: 0;
+      color: var(--text);
+      background:
+        linear-gradient(120deg, rgba(217, 255, 101, 0.08), transparent 34%),
+        linear-gradient(250deg, rgba(112, 214, 255, 0.09), transparent 38%),
+        var(--bg);
+    }
+
+    .page {
+      width: min(1180px, calc(100% - 36px));
+      min-height: 100vh;
+      margin: 0 auto;
+      padding: 34px 0 42px;
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      align-items: end;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 18px;
+    }
+
+    h1 {
+      margin: 0;
+      font-size: clamp(38px, 7vw, 88px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      margin: 0 0 6px;
+      color: var(--muted);
+      font-size: 15px;
+      white-space: nowrap;
+    }
+
+    .topics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .topic {
+      min-height: 92px;
+      padding: 18px 22px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: rgba(25, 29, 32, 0.9);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      transition: transform 140ms ease, border-color 140ms ease, background 140ms ease;
+    }
+
+    .topic:hover,
+    .topic:focus-visible {
+      transform: translateY(-2px);
+      border-color: rgba(217, 255, 101, 0.72);
+      background: var(--panel-strong);
+      outline: none;
+    }
+
+    .topic-title {
+      display: block;
+      font-size: clamp(31px, 4.6vw, 58px);
+      line-height: 1;
+      font-weight: 800;
+      letter-spacing: 0;
+    }
+
+    .topic-preview {
+      display: none;
+    }
+
+    .memo-source {
+      display: none;
+    }
+
+    .modal {
+      position: fixed;
+      inset: 0;
+      z-index: 10;
+      display: none;
+      background: rgba(17, 19, 21, 0.9);
+      backdrop-filter: blur(14px);
+      overflow: auto;
+    }
+
+    .modal.is-open {
+      display: block;
+    }
+
+    .modal-shell {
+      width: min(1200px, calc(100% - 28px));
+      margin: 14px auto;
+      padding-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 16px 18px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      background: var(--panel);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: clamp(42px, 8vw, 108px);
+      line-height: 0.95;
+      letter-spacing: 0;
+    }
+
+    .close {
+      width: 54px;
+      height: 54px;
+      flex: 0 0 auto;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: #2a3035;
+      font-size: 35px;
+      line-height: 1;
+      cursor: pointer;
+    }
+
+    .close:hover,
+    .close:focus-visible {
+      border-color: var(--danger);
+      outline: none;
+    }
+
+    .memo-display {
+      width: 100%;
+      padding: 28px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      color: var(--text);
+      background: rgba(25, 29, 32, 0.96);
+      font: 700 clamp(24px, 3.2vw, 48px) / 1.45 "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", system-ui, sans-serif;
+      letter-spacing: 0;
+      outline: none;
+    }
+
+    .memo-display p,
+    .memo-display ul,
+    .memo-display ol {
+      margin: 0 0 1em;
+    }
+
+    .memo-display p:last-child,
+    .memo-display ul:last-child,
+    .memo-display ol:last-child {
+      margin-bottom: 0;
+    }
+
+    .memo-display li {
+      margin: 0.35em 0;
+    }
+
+    .line-color-0 { color: #ff8c8c; }
+    .line-color-1 { color: #ffb86b; }
+    .line-color-2 { color: #f6df74; }
+    .line-color-3 { color: #a9e883; }
+    .line-color-4 { color: #7ee7d0; }
+    .line-color-5 { color: #8cc7ff; }
+    .line-color-6 { color: #d0a4ff; }
+
+    @media (max-width: 780px) {
+      .page {
+        width: min(100% - 20px, 720px);
+        padding-top: 18px;
+      }
+
+      header {
+        display: block;
+      }
+
+      .sub {
+        margin-top: 12px;
+        white-space: normal;
+      }
+
+      .topics {
+        grid-template-columns: 1fr;
+      }
+
+      .topic {
+        min-height: 82px;
+        padding: 16px;
+      }
+
+      .modal-shell {
+        width: calc(100% - 14px);
+        margin: 7px auto;
+        padding-bottom: 7px;
+      }
+
+      .modal-top {
+        padding: 12px;
+      }
+
+      .memo-display {
+        padding: 18px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <header>
+      <h3>ピクトニコ!</h3>
+      <p class="sub">クリックで拡大 / もう一度クリックで戻る</p>
+    </header>
+
+    <section class="topics" aria-label="質問カテゴリ">
+      <button class="topic" type="button" data-topic="lastAppeal">
+        <span class="topic-title">ラストアピ</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>本日は貴重なお時間をいただきありがとうございました。<br>
+御社を第一志望として考えております。<br>
+本日お話を伺い、御社の作品づくりに携わりたいという気持ちがさらに強くなりました。<br>
+内定をいただいたら即入社意思決定をいたします。<br>
+改めまして、本日はありがとうございました！<br>
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="motivation">
+        <span class="topic-title">志望理由</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>私が御社を志望する理由は、プレイヤーが自然に楽しめる遊びの裏側にある、空間設計や仕組みづくりに携わりたいからです。<br>
+御社の作品には、誰でも入りやすい分かりやすさがありながら、その裏側に、プレイヤーの行動を自然に導く空間設計や、気持ちよく遊べるための細かな仕組みが丁寧に作られていると感じています。<br>
+ARゲームスのARですとか、リングフィットアドベンチャーのリングコン、ドンキーコングバナンザのゴールドが埋まっている地面のチャンク生成…<br>
+プレイヤーの「やってみたい！」が非常にきれいに形になっている作品群だと考えております。<br>
+私自身、いくつかの領域での制作を通して、表現を支える仕組みを考えることに強く関心を持ってきました。<br>
+ものを作ることが本当に好きで、試行錯誤しながら、見え方や動き、触れたときの印象が少しずつ良くなっていく過程に強い面白さを感じています。<br>
+そのため、表現と技術の両方の視点を活かし、自分のこだわりが最終的にプレイヤーにとっての最高な体験につながるようなものづくりに携わりたいと考え、御社を志望いたしました。
+<br>
+---------------<br>
+<br>
+子供の頃に御社のピクミン3というゲームを遊んでいました。<br>
+その中のステージで滝の下をくぐるとカメラが引き、滝の上に大きな白桃が見える演出があります。 <br>
+当時の私は滝の上に泰然と佇むリアルな白頭に釘付けになり、どうやったらあの桃を手に入れることができるかばかりを考えていました。<br>
+当時はただ夢中になっていましたが、今振り返ると、カメラワークや導線設計によって自然と視線が誘導され、また、桃のマテリアルやスケール感も印象的で、桃を見せた時の鮮烈な体験が丁寧に作られていたことを…CG技術について学び、理解しました。<br>
+<br>
+私は現在、映像やWeb、3D表現などに取り組んでいますが、あの時感じた「思わず手を伸ばしたくなる体験」を、今度は自分が作り手として届けたいと思っています。<br>
+そしてその作り手となるために、ゲームをプレイする中でこだわりをひしひしと！感じた御社を志望しております！
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="wantWork">
+        <span class="topic-title">何携わりたい？</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>私は、作品の体験をより良くするために、表現の細部を技術的に支える仕事に携わりたいです。<br>
+具体的には、背景やステージを構成する仕組みの制作、背景地形テクニカルに非常に興味があります。<br>
+ただ、パーティクル、髪や布の揺れ、モデルの動き、画面上の反応や演出など、プレイヤーが直接意識しなくても、気持ちよさや説得力につながる部分にも関心があります。<br>
+私自身、Webや3D、映像を使った制作の中で、少しの動きやタイミング、見え方の違いによって、体験の印象が大きく変わることを感じてきました。だからこそ、小さく試作し、検証しながら、作品全体の完成度を高めていく工程に強く魅力を感じています。<br>
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="whyCg">
+        <span class="topic-title">なぜCGに？</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>CGスペシャリストを志望した理由は、デザインと技術の両方に関わりながら、試行錯誤して表現を形にしていける仕事だと感じたからです。
+<br>
+私はこれまで、3DモデルやWeb、アプリ、簡単なゲーム制作など、さまざまな...動く、デジタル制作に取り組んできました。その中で、こうしたデジタル制作は見え方や体験を、同時に実現する仕組みを考えるという点から、デザインと技術の両方の面白さを感じることのできます、非常においしい領域だと考えております。
+<br>
+CGスペシャリストの仕事内容を知った時、デザインと技術の中間に立ち、プロトタイプ制作や検証を通して表現を支える仕事だと感じ、自分がこれまで楽しいと思って取り組んできたことに近いと感じました。
+<br>
+そのため、二つの領域の双方を活かしながら、より良いゲーム体験を実現するための仕組みづくりに携わりたいと考え、志望しています。
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="career">
+        <span class="topic-title">今後キャリア</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>
+<br>
+短期的には、まず現場の制作フローや使用されるツール、基礎技術をしっかり吸収したいです。<br>
+自分は手を動かして試しながら理解することを大切にしているので、パーティクル、揺れ物、背景表現、ツール制作など、幅広く触れながら表現の引き出しを増やしていきたいです。<br>
+<br>
+中期的には、そこで得た知識を活かして、作品の表現や制作環境に具体的に貢献できるようになりたいです。<br>
+細かな演出表現の試作や、制作を支えるツール、ワークフロー改善など、作品の質や制作しやすさにつながるものを作れる人材を目指したいです。<br>
+<br>
+長期的には、より良い表現を実現するために、見た目に近い部分だけでなく、その裏側にある実装や処理負荷、通信、環境差なども理解できる人材になりたいです。例えば、自分のWebポートフォリオ制作では、端末によってcanvasの位置がずれる問題がありました。一見するとCSSの調整だけの問題に見えますが、実際にはcanvasに直接指定をかけるのではなく、一度divで包んで構造を整理した方が安定する場合がありました。<br>
+この経験から、より良い表現を実現するためには、個別の技術を知るだけでなく、複数の要素がどう関係しているかを理解する必要があると感じています。将来的には、表現したいことに対して、背景にある問題を包括して考えることで、もっといいものが作れるようになっていたい…と考えています<br>
+<br>
+自然な楽しさ、気持ちいい！と感じられる体験を作り出すために、表現と裏側の技術の両方をさらに理解していきたいです。<br>
+短期的には、まず現場の制作フローやツール、基礎技術を吸収する。<br>
+中期的には、表現を支える実装やツール制作で具体的に貢献する。<br>
+長期的には、見た目だけでなく、処理負荷、通信、環境差、実装上の制約まで理解し、より良い体験として成立させられる人材になる。
+<br></p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="compare">
+        <span class="topic-title">他社比較</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>他社さんでも技術的に魅力的な企業様はありましたが、 私は御社の作品や開発文化に強く影響を受けてきました。<br>
+<br>
+技術職としてだけでなく、一人のユーザーとして長く触れてきた作品に関われる可能性に魅力を感じています。<br>
+私は御社の作品を通して、 プレイヤーが思わず手を伸ばしたくなるような体験に何度も出会いました。<br>
+現在は自分自身が表現や技術に関わる制作を行っていますが、 今度は自分がそうした体験を支える側になりたいと考えています。<br><br>---------<br><br>
+
+現在、ありがたいことに株式会社カプコンさまと株式会社コーエーテクモホールディングスさまから内定をいただいております。<br>
+職種としては、カプコンさまではwebデザイナー職、コーエーテクモホールディングスさまではTA職です。<br>
+どちらも魅力的な企業だと感じておりますが、私としては御社の作品づくりや、今回志望している職種で携われる内容に最も強く惹かれており、<br>
+そのため、御社を第一志望として就職活動を続けております。
+          </p>
+          </div>
+      </button>
+      <button class="topic" type="button" data-topic="portfolioHardest">
+        <span class="topic-title">ポートフォリオで一番大変だったこと</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>一番大変だったのは、こちらの...2D3D併用リグにおいての感性調査です。<br>
+            こちらにおいて不気味さを評価する基準を自分で持てなかったためです。<br>
+            制作中はモデルの分解状態や調整中の画面を見慣れてしまい、自分ではこの状態や動きが不気味かどうか判断できなくなりました。<br>
+            そのため、複数の人に継続的に意見をもらえるよう調査環境を整え、ヒアリング結果を整理しながら検証を進めました。<br>
+          <br>動画投稿プラットフォームなど複数の媒体を利用して意見を収集しました。<br><br>
+        なぜYouTube？<br>
+→ 多様な反応を集めたかった<br>
+<br>
+バイアスは？<br>
+
+→ 承知している。学術的な限界はあるが、幅広い反応を得るために採用した
+<br>
+他の方法は？<br>
+
+→ 学内アンケートも併用した</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="failure">
+        <span class="topic-title">失敗した経験</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>塾講師のアルバイトで失敗した経験があります。<br>
+担当していた小学校低学年の生徒は授業中に落書きをしてしまうことが多く、私自身も当初は注意を繰り返していました。しかし、注意をしても集中が続かず、思うように授業を進められませんでした。<br>
+そこで、生徒がなぜ落書きをしてしまうのかを改めて考えたところ、「手を動かしたい」という欲求があるのではないかと思い至りました。そこで落書き用の欄を設けた専用ノートを作成し、授業内容に関連する図やメモを書き込めるよう工夫しました。<br>
+その結果、授業中の無秩序な落書きは減り、生徒自身が内容を整理しながら学習できるようになりました。私はこの経験から、問題が起きた際には相手を変えようとするのではなく、まず原因を分析し、仕組みや環境の側から改善策を考えることの重要性を学びました。<br>
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="teamHardship">
+        <span class="topic-title">チーム制作で苦労したこと</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>チーム制作で苦労したのは、役割分担です。<br>
+<br>
+このプロジェクトは他大学の学生と行ったもので、最初はお互いの得意分野が分からない状態でした。
+<br>
+制作を進める中で、工学系のメンバーは回路設計やはんだ付けがとても得意だということが分かってきました。
+<br>
+そこで、自分も同じ作業を担当するよりは、チーム内で手が足りていない部分を担当した方が良いと考えました。
+<br>
+具体的には、センサの仕様調査や部品の調達、フットセンサの制作、最終プレゼンの準備などを担当しました。
+<br>
+その結果、それぞれが得意な分野に集中でき、効率よく制作を進めることができたと思います。
+<br>
+この経験から、自分の担当だけを見るのではなく、チーム全体を見て必要な役割を考えることの大切さを学びました。</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="whyGradSchool">
+        <span class="topic-title">なぜ大学院に進んだのか</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>私の所属学科は大学院進学者が多く、学部の頃から進学は自然な選択肢として考えていました。
+<br>
+一方で、当時はまだ研究してみたいテーマも残っており、表現と技術を組み合わせた研究...特にグリッチを、続けたい気持ちがありました。
+<br>
+ただ、金銭的な負担もあるため進学を迷っていたのですが、授業料免除の制度を利用できることになり、もう少し研究に取り組める環境を得られたため進学を決めました。</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="afterJoining">
+        <span class="topic-title">入社後やりたいこと</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>入社後は、まず様々な技術や表現に触れてみたいです。
+<br>
+自分は新しいものを見て「これは何ができるんだろう」と考えることが好きなので、シェーダやリグ、ツール制作など幅広く試しながら知識を増やしていきたいと思っています。
+<br>
+また、デザイナーさまやエンジニアさまなど沢山の方々と関わりながら、自分一人では思いつかない考え方や技術にも触れていきたいです。
+<br>
+そうして得た知識や経験を組み合わせながら、より面白い表現や体験を実現するための仕組みづくりに貢献したいと考えています。その中で得た知識や経験を活かし、表現を支える仕組みづくりや技術検証を通して、より良いゲーム体験を作る一員になれたらと考えております。
+</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="recentGame">
+        <span class="topic-title">最近ハマっているゲーム</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>最近はrobloxのdoorslikeのような「入るたびに構造の変わるダンジョンを探索するホラーゲーム」をよく遊んでいます。<br>
+            ダンジョンの自動生成によって毎回違う体験になる点や、探索を通じて少しずつ世界観が分かっていく構成が好きです。<br>
+また、制作者としては自動生成の仕組みや演出の作り方にも興味があり、技術的な面でも気になりながら遊んでいます。<br>
+御社のタイトルですと、先日のnintendo directによってニンテンドースイッチスポーツリゾートが発表されたことを受けて、改めてwii sports resortを遊び直しました。<br>
+特に遊覧飛行モードが好きで、インフォメーションマークを全部覚えているくらい遊んでいました。
+<br>
+新作でもプロペラ飛行機による遊覧要素があると知り、また空を巡る体験ができることをとても楽しみにしています。
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="kyoto">
+        <span class="topic-title">京都について</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>はい、大丈夫です。私は勤務地よりも、そこでどのようなものづくりに携われるかを重視しています。<br>
+面白いものを作れる環境や、自分が成長できる環境があるならば、そこに飛び込んで、さまざまなものづくりや技術に触れていきたいと考えています。
+<br>
+これまでも、大学での制作や泊まり込みのものづくりプログラムなど、環境を変えて制作に取り組んだ経験があります。むしろ、集中してものづくりに向き合える場所に身を置くことには魅力を感じています。
+<br>
+家族ももともと仕事でさまざまな地域へ行くことに理解があり、私が勤務地を変えて働くことについても前向きに受け止めてくれています。</p>
+
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="reverseQuestion">
+        <span class="topic-title">逆質問</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>
+            ゲーム業界や開発環境が大きく変化している中で、御社として今後特に力を入れていきたい領域や、変えていきたい部分があれば伺いたいです。
+            <br>
+若手社員に対して、入社後早い段階から特に期待されている姿勢や行動があれば伺いたいです。
+            <br>
+            もし差し支えなければ、役員の皆様は普段どのようなお仕事をされているのかお伺いしたいです。<br>グループ会社様も多いと思うのですが、どのような形で各社と関わってらっしゃるのでしょうか。</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="companyIssues">
+        <span class="topic-title">会社の課題感、どんな会社になる？</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>課題というより、今後さらに重要になる点として、ゲーム体験の高度化に対して、表現と技術の両方から支える力がより求められると考えています。<br>
+
+近年は、グラフィックの品質だけでなく、オンライン要素、端末や環境の違い、処理負荷、プレイヤーごとの体験の変化など、考えるべき要素が増えていると思います。<br>
+
+その中で、見た目の良さだけでなく、実際に遊んだ時に気持ちよく動くことや、安定して体験が届くことがより大切になると感じています。
+<br>
+私自身も、表現を作るだけでなく、その裏側にある仕組みや技術まで理解し、より良いゲーム体験を支えられる人材になりたいと考えています。</p>
+        </div>
+      </button>
+      <button class="topic" type="button" data-topic="companyIssues">
+        <span class="topic-title">会社の問題点３</span>
+        <span class="topic-preview"></span>
+        <div class="memo-source">
+          <p>問題点というより、今後さらに向き合う必要がある課題として、三つ考えています。
+<br>
+1. 表現の新規性を出す難しさ<br>
+ゲームやデジタル表現の水準が上がっている中で、単に見た目を綺麗にするだけでは新しさを感じてもらいにくくなっていると思います。<br>そのため、見た目の品質だけでなく、遊び方や操作感、体験全体として新しさを作ることがより重要になると感じています。
+<br>
+<br>
+2. 表現の高度化に伴う制作負荷<br>
+表現が高度になるほど、モデル、モーション、エフェクト、実装、最適化など、制作で考えるべき範囲が広がっていくと思います。<br>その中で、品質を上げながら制作負荷も抑えるためには、技術検証やツール、制作フローの改善がより重要になると考えています。<br>
+<br>
+3. 多様な環境で安定した体験を届ける難しさ<br>
+プレイヤーの遊ぶ環境が多様になる中で、端末差や通信環境、処理負荷によって体験が崩れないようにすることも重要だと感じています。<br>良い表現を作るだけでなく、それを実際のプレイ環境で安定して届けることが、今後さらに大切になると思います。<br></p>
+        </div>
+      </button>
+    </section>
+  </main>
+
+  <section class="modal" id="modal" aria-modal="true" role="dialog">
+    <div class="modal-shell">
+      <div class="modal-top">
+        <h2 class="modal-title" id="modalTitle"></h2>
+        <button class="close" id="closeButton" type="button" aria-label="閉じる">×</button>
+      </div>
+      <div class="memo-display" id="memoDisplay"></div>
+    </div>
+  </section>
+
+  <script>
+    const topics = Array.from(document.querySelectorAll(".topic"));
+    const modal = document.getElementById("modal");
+    const modalTitle = document.getElementById("modalTitle");
+    const memoDisplay = document.getElementById("memoDisplay");
+    const closeButton = document.getElementById("closeButton");
+    let activeTopic = null;
+
+    function updatePreview(button) {
+      const preview = button.querySelector(".topic-preview");
+      const source = button.querySelector(".memo-source");
+      const value = source ? source.textContent : "";
+      preview.textContent = value.trim() || "まだメモなし";
+    }
+
+    function applyRainbowLines() {
+      let lineIndex = 0;
+      memoDisplay.querySelectorAll("p").forEach((paragraph) => {
+        const parts = paragraph.innerHTML.split(/<br\s*\/?>/i);
+        paragraph.innerHTML = parts.map((part) => {
+          if (!part.trim()) return part;
+          const colorClass = `line-color-${lineIndex % 7}`;
+          lineIndex += 1;
+          return `<span class="${colorClass}">${part}</span>`;
+        }).join("<br>");
+      });
+    }
+
+    function openTopic(button) {
+      activeTopic = button;
+      const source = button.querySelector(".memo-source");
+      modalTitle.textContent = button.querySelector(".topic-title").textContent;
+      memoDisplay.innerHTML = source ? source.innerHTML : "";
+      applyRainbowLines();
+      memoDisplay.scrollTop = 0;
+      modal.scrollTop = 0;
+      modal.classList.add("is-open");
+      requestAnimationFrame(() => {
+        memoDisplay.scrollTop = 0;
+        modal.scrollTop = 0;
+      });
+    }
+
+    function closeModal() {
+      modal.classList.remove("is-open");
+      memoDisplay.scrollTop = 0;
+      modal.scrollTop = 0;
+      activeTopic = null;
+    }
+
+    topics.forEach((button) => {
+      updatePreview(button);
+      button.addEventListener("click", () => openTopic(button));
+    });
+
+    closeButton.addEventListener("click", closeModal);
+
+    modal.addEventListener("click", (event) => {
+      if (event.target === modal) closeModal();
+    });
+
+    document.addEventListener("wheel", (event) => {
+      event.preventDefault();
+      const target = modal.classList.contains("is-open") ? modal : document.scrollingElement;
+      target.scrollTop -= event.deltaY;
+    }, { passive: false });
+
+    modalTitle.addEventListener("click", closeModal);
+    memoDisplay.addEventListener("click", closeModal);
+
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && modal.classList.contains("is-open")) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>
